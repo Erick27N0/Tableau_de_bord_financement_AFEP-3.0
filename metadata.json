@@ -1,0 +1,6 @@
+{
+  "name": "Suivi des Financements AFEP",
+  "description": "Tableau de bord de résolution de problèmes pour l'identification, le suivi et l'obtention de financements en Afrique subsaharienne pour l'ONG Les amis de AFEP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
