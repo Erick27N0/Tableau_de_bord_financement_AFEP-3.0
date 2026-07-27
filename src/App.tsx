@@ -7,6 +7,8 @@ import {
 } from 'lucide-react';
 import { Opportunity, ActionItem, JournalEntry } from './types';
 import { APP_CONFIG, INITIAL_DATA } from './initialData';
+import { MatrixSection } from './components/MatrixSection';
+import { EligibilityChecklistSection } from './components/EligibilityChecklistSection';
 
 export default function App() {
   // --- ÉTAT GLOBAL DE L'APPLICATION ---
@@ -88,6 +90,8 @@ export default function App() {
   const [formPublicVise, setFormPublicVise] = useState('');
   const [formEtape, setFormEtape] = useState('identifie');
   const [formIsExemple, setFormIsExemple] = useState(false);
+  const [formImpact, setFormImpact] = useState(7);
+  const [formEffort, setFormEffort] = useState(5);
 
   // État du calendrier interactif
   const [selectedCalendarDate, setSelectedCalendarDate] = useState<string | null>(null);
@@ -439,6 +443,8 @@ export default function App() {
     setFormPublicVise('');
     setFormEtape('identifie');
     setFormIsExemple(false);
+    setFormImpact(7);
+    setFormEffort(5);
     setIsModalOpen(true);
   };
 
@@ -457,7 +463,13 @@ export default function App() {
     setFormPublicVise(opp.publicVise);
     setFormEtape(opp.etape);
     setFormIsExemple(opp.isExemple);
+    setFormImpact(opp.impact ?? 7);
+    setFormEffort(opp.effort ?? 5);
     setIsModalOpen(true);
+  };
+
+  const handleUpdateOpportunity = (updated: Opportunity) => {
+    setOpportunities(opportunities.map(o => o.id === updated.id ? updated : o));
   };
 
   const handleSaveOpportunity = (e: React.FormEvent) => {
@@ -481,7 +493,9 @@ export default function App() {
         url: formUrl.trim(),
         publicVise: formPublicVise.trim(),
         etape: formEtape,
-        isExemple: formIsExemple
+        isExemple: formIsExemple,
+        impact: formImpact,
+        effort: formEffort
       };
       setOpportunities([...opportunities, newOpp]);
       showFeedback("Nouvelle opportunité de financement ajoutée !", "success");
@@ -499,7 +513,9 @@ export default function App() {
         url: formUrl.trim(),
         publicVise: formPublicVise.trim(),
         etape: formEtape,
-        isExemple: formIsExemple
+        isExemple: formIsExemple,
+        impact: formImpact,
+        effort: formEffort
       } : opp));
       showFeedback("Opportunité mise à jour avec succès !", "success");
     }
@@ -1153,6 +1169,20 @@ export default function App() {
             })}
           </div>
         </section>
+
+        {/* SECTION 3.5 : MATRICE STRATÉGIQUE D'ARBITRAGE ET PRIORISATION (IMPACT VS EFFORT) */}
+        <MatrixSection 
+          opportunities={opportunities}
+          onUpdateOpportunity={handleUpdateOpportunity}
+          onOpenEditModal={openEditModal}
+        />
+
+        {/* SECTION 3.6 : MATRICE D'ÉLIGIBILITÉ ET CHECK-LIST DE CANDIDATURE PAR BAILLEUR */}
+        <EligibilityChecklistSection 
+          opportunities={opportunities}
+          onUpdateOpportunity={handleUpdateOpportunity}
+          onShowFeedback={showFeedback}
+        />
 
         {/* SECTION 4: TABLEAU DE SUIVI FILTRABLE ET TRIABLE */}
         <section className="bg-slate-900/40 backdrop-blur-md rounded-2xl p-6 border border-slate-800 shadow-xl space-y-4">
@@ -1964,6 +1994,42 @@ export default function App() {
                     onChange={(e) => setFormEcheance(e.target.value)}
                     className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:ring-1 focus:ring-emerald-500 outline-hidden font-mono"
                   />
+                </div>
+              </div>
+
+              {/* Arbitrage 2D : Impact & Effort pour la Matrice */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-3 bg-slate-950 border border-slate-800 rounded-xl">
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="text-xs font-bold text-slate-350 uppercase">Impact Stratégique (1 à 10)</label>
+                    <span className="font-mono font-bold text-xs text-emerald-400">{formImpact} / 10</span>
+                  </div>
+                  <input 
+                    type="range"
+                    min="1"
+                    max="10"
+                    step="1"
+                    value={formImpact}
+                    onChange={(e) => setFormImpact(Number(e.target.value))}
+                    className="w-full accent-emerald-400 bg-slate-900 rounded-lg h-2 cursor-pointer"
+                  />
+                  <span className="text-[10px] text-slate-500 italic block mt-0.5">Pour le positionnement sur la Matrice</span>
+                </div>
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="text-xs font-bold text-slate-350 uppercase">Effort de Rédaction (1 à 10)</label>
+                    <span className="font-mono font-bold text-xs text-amber-400">{formEffort} / 10</span>
+                  </div>
+                  <input 
+                    type="range"
+                    min="1"
+                    max="10"
+                    step="1"
+                    value={formEffort}
+                    onChange={(e) => setFormEffort(Number(e.target.value))}
+                    className="w-full accent-amber-400 bg-slate-900 rounded-lg h-2 cursor-pointer"
+                  />
+                  <span className="text-[10px] text-slate-500 italic block mt-0.5">Niveau de complexité / ressources requises</span>
                 </div>
               </div>
 

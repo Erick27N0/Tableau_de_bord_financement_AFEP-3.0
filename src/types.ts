@@ -1,3 +1,19 @@
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  categorie: 'Administrative' | 'Financiere' | 'Technique' | 'Gouvernance';
+  statut: 'Pret' | 'EnCours' | 'Manquant';
+  obligatoire: boolean;
+  notes?: string;
+}
+
+export interface EligibilityRequirement {
+  id: string;
+  critere: string;
+  statut: 'Conforme' | 'AVerifier' | 'NonConforme';
+  explication?: string;
+}
+
 export interface Opportunity {
   id: string;
   titre: string;
@@ -12,6 +28,10 @@ export interface Opportunity {
   publicVise: string;
   etape: string; // e.g. "identifie" | "qualification" | "redaction" | "soumis" | "obtenu" | "rejete"
   isExemple: boolean;
+  impact?: number; // Score de 1 à 10
+  effort?: number; // Score de 1 à 10 (Complexité/Ressources)
+  checklist?: ChecklistItem[];
+  eligibilityCriteria?: EligibilityRequirement[];
 }
 
 export interface ActionItem {

@@ -38,7 +38,23 @@ export const INITIAL_DATA = {
       url: "https://effectiveinstitutions.org",
       publicVise: "Militants du numérique, développeurs, ONG locales",
       etape: "redaction",
-      isExemple: true
+      isExemple: true,
+      impact: 8,
+      effort: 6,
+      eligibilityCriteria: [
+        { id: "e1-1", critere: "Ancrage local et activités au Sénégal, Cameroun ou Tchad", statut: "Conforme", explication: "ONG AFEP active dans les 3 pays cibles." },
+        { id: "e1-2", critere: "Structure juridique enregistrée sans but lucratif", statut: "Conforme", explication: "Statut d'ONG agréée vérifié." },
+        { id: "e1-3", critere: "Démonstration d'alignement avec l'éthique de la gouvernance IA", statut: "AVerifier", explication: "Nécessite la finalisation de la note de concept éthique." },
+        { id: "e1-4", critere: "Co-financement minimum de 10% requis", statut: "Conforme", explication: "Prévu sur fonds propres AFEP." }
+      ],
+      checklist: [
+        { id: "c1-1", label: "Statuts de l'ONG & Récépissé d'Agrément Officiel", categorie: "Administrative", statut: "Pret", obligatoire: true },
+        { id: "c1-2", label: "Rapports d'Activité et Financiers Audités (2024-2025)", categorie: "Financiere", statut: "Pret", obligatoire: true },
+        { id: "c1-3", label: "Note de Concept Technique (3-5 pages)", categorie: "Technique", statut: "EnCours", obligatoire: true, notes: "Rédaction en cours par le pôle projet" },
+        { id: "c1-4", label: "Budget Détaillé Excel au Format du Bailleur", categorie: "Financiere", statut: "EnCours", obligatoire: true },
+        { id: "c1-5", label: "Lettre d'Engagement des Partenaires de la Société Civile", categorie: "Gouvernance", statut: "Manquant", obligatoire: true, notes: "Relancer le partenaire à Thiès" },
+        { id: "c1-6", label: "Politique de Sauvegarde (Safeguarding) & Anti-Corruption", categorie: "Gouvernance", statut: "Pret", obligatoire: false }
+      ]
     },
     {
       id: "opp-2",
@@ -53,7 +69,18 @@ export const INITIAL_DATA = {
       url: "https://afi-global.org",
       publicVise: "Groupements de productrices de la région de Thiès et Kaolack",
       etape: "obtenu", // This secured money contributes to the €300,000 progress target!
-      isExemple: true
+      isExemple: true,
+      impact: 9,
+      effort: 3,
+      eligibilityCriteria: [
+        { id: "e2-1", critere: "Groupements de femmes rurales enregistrés au Sénégal", statut: "Conforme", explication: "Bénéficiaires identifiées à Thiès et Kaolack." },
+        { id: "e2-2", critere: "Expérience démontrée de 3+ ans en microfinance communautaire", statut: "Conforme", explication: "AFEP accompagne déjà 14 tontines." }
+      ],
+      checklist: [
+        { id: "c2-1", label: "Convention de Subvention Signée", categorie: "Administrative", statut: "Pret", obligatoire: true },
+        { id: "c2-2", label: "RIB Officiel Compte Dédié Projet", categorie: "Financiere", statut: "Pret", obligatoire: true },
+        { id: "c2-3", label: "Dossier Complet de Soumission Soumis et Archivé", categorie: "Technique", statut: "Pret", obligatoire: true }
+      ]
     },
     {
       id: "opp-3",
@@ -68,7 +95,21 @@ export const INITIAL_DATA = {
       url: "https://ec.europa.eu",
       publicVise: "Institutions de microfinance rurales, paysans et paysannes exclus",
       etape: "qualification",
-      isExemple: true
+      isExemple: true,
+      impact: 9,
+      effort: 8,
+      eligibilityCriteria: [
+        { id: "e3-1", critere: "Présence légale au Cameroun ou au Tchad", statut: "Conforme", explication: "Bureau AFEP à N'Djamena et Yaoundé." },
+        { id: "e3-2", critere: "Capacité à fournir des bilans certifiés sur 3 ans", statut: "AVerifier", explication: "Demande de certification auprès du cabinet comptable en cours." },
+        { id: "e3-3", critere: "Consortium avec une Institution de Microfinance (IMF) agréée", statut: "NonConforme", explication: "Protocole d'accord avec l'IMF locale en attente de validation." }
+      ],
+      checklist: [
+        { id: "c3-1", label: "Récépissé d'enregistrement légal au Cameroun/Tchad", categorie: "Administrative", statut: "Pret", obligatoire: true },
+        { id: "c3-2", label: "Rapports Financiers Audités des 3 Derniers Exercices", categorie: "Financiere", statut: "EnCours", obligatoire: true },
+        { id: "c3-3", label: "Accord de Partenariat/MOU avec une IMF locale", categorie: "Gouvernance", statut: "Manquant", obligatoire: true, notes: "Bloquant : Négociation en cours à N'Djamena" },
+        { id: "c3-4", label: "Document de Spécifications Techniques Fintech Off-line", categorie: "Technique", statut: "EnCours", obligatoire: true },
+        { id: "c3-5", label: "Matrice de Risques & Plan de Gestion Environnementale", categorie: "Technique", statut: "Manquant", obligatoire: false }
+      ]
     },
     {
       id: "opp-4",
@@ -83,7 +124,16 @@ export const INITIAL_DATA = {
       url: "https://africanwomenimpact.org",
       publicVise: "Associations de femmes artisanes et agricultrices de l'Ouest Cameroun",
       etape: "identifie",
-      isExemple: true
+      isExemple: true,
+      impact: 6,
+      effort: 4,
+      eligibilityCriteria: [
+        { id: "e4-1", critere: "Organisation dirigée ou bénéficiant prioritairement aux femmes", statut: "Conforme", explication: "AFEP compte 65% de femmes bénéficiaires." }
+      ],
+      checklist: [
+        { id: "c4-1", label: "Fiche de Présentation de l'ONG & Organigramme", categorie: "Administrative", statut: "Pret", obligatoire: true },
+        { id: "c4-2", label: "Résumé du Démonstrateur/Prototype d'Application Mobile", categorie: "Technique", statut: "EnCours", obligatoire: true }
+      ]
     }
   ] as Opportunity[],
 
