@@ -9,6 +9,7 @@ import { Opportunity, ActionItem, JournalEntry } from './types';
 import { APP_CONFIG, INITIAL_DATA } from './initialData';
 import { MatrixSection } from './components/MatrixSection';
 import { EligibilityChecklistSection } from './components/EligibilityChecklistSection';
+import { LogFrameToCSection } from './components/LogFrameToCSection';
 
 export default function App() {
   // --- ÉTAT GLOBAL DE L'APPLICATION ---
@@ -1179,6 +1180,13 @@ export default function App() {
 
         {/* SECTION 3.6 : MATRICE D'ÉLIGIBILITÉ ET CHECK-LIST DE CANDIDATURE PAR BAILLEUR */}
         <EligibilityChecklistSection 
+          opportunities={opportunities}
+          onUpdateOpportunity={handleUpdateOpportunity}
+          onShowFeedback={showFeedback}
+        />
+
+        {/* SECTION 3.7 : STRUCTURATION DE DOSSIER - CADRE LOGIQUE (LOGFRAME) & THÉORIE DU CHANGEMENT */}
+        <LogFrameToCSection 
           opportunities={opportunities}
           onUpdateOpportunity={handleUpdateOpportunity}
           onShowFeedback={showFeedback}

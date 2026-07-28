@@ -14,6 +14,26 @@ export interface EligibilityRequirement {
   explication?: string;
 }
 
+export interface LogFrameRow {
+  id: string;
+  niveau: 'Impact' | 'Effet' | 'Extrant' | 'Activite';
+  niveauLabel: string; // ex: "Objectif Global (Impact)", "Objectif Spécifique (Effet)", "Extrant 1 (Output)", "Activité 1.1"
+  logiqueIntervention: string;
+  indicateurs: string; // IOV (Indicateurs Objectivement Vérifiables)
+  sourcesVerification: string; // SMV (Sources & Moyens de Vérification)
+  hypotheses: string; // Hypothèses & Risques
+}
+
+export interface TheoryOfChange {
+  problemeDefi: string;
+  hypothesesCles: string;
+  intrants: string[]; // ex: Financements, Équipe technique, Partenariats
+  activitesCles: string[]; // ex: Ateliers de co-conception, Déploiement mobile
+  extrants: string[]; // ex: 500 femmes formées, 1 plateforme active
+  effetsMoyenTerme: string[]; // ex: +30% d'autonomie financière
+  impactLongTerme: string; // ex: Inclusion financière pérenne des populations rurales
+}
+
 export interface Opportunity {
   id: string;
   titre: string;
@@ -32,6 +52,8 @@ export interface Opportunity {
   effort?: number; // Score de 1 à 10 (Complexité/Ressources)
   checklist?: ChecklistItem[];
   eligibilityCriteria?: EligibilityRequirement[];
+  logFrame?: LogFrameRow[];
+  theoryOfChange?: TheoryOfChange;
 }
 
 export interface ActionItem {

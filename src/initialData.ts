@@ -54,7 +54,54 @@ export const INITIAL_DATA = {
         { id: "c1-4", label: "Budget Détaillé Excel au Format du Bailleur", categorie: "Financiere", statut: "EnCours", obligatoire: true },
         { id: "c1-5", label: "Lettre d'Engagement des Partenaires de la Société Civile", categorie: "Gouvernance", statut: "Manquant", obligatoire: true, notes: "Relancer le partenaire à Thiès" },
         { id: "c1-6", label: "Politique de Sauvegarde (Safeguarding) & Anti-Corruption", categorie: "Gouvernance", statut: "Pret", obligatoire: false }
-      ]
+      ],
+      logFrame: [
+        {
+          id: "lf1-1",
+          niveau: "Impact",
+          niveauLabel: "Objectif Global (Impact)",
+          logiqueIntervention: "Renforcer les mécanismes de contrôle citoyen et d'éthique sur les algorithmes d'IA au Sénégal, Cameroun et Tchad.",
+          indicateurs: "Nombre d'organisations de la société civile utilisant la boîte à outils d'audit d'IA (Cible: 45 ONG en 2027).",
+          sourcesVerification: "Rapports d'évaluation annuels et registres d'utilisation publics.",
+          hypotheses: "Volonté politique des autorités régionales de maintenir un espace numérique ouvert."
+        },
+        {
+          id: "lf1-2",
+          niveau: "Effet",
+          niveauLabel: "Objectif Spécifique (Effet)",
+          logiqueIntervention: "Accroître la capacité des chercheurs et militants locaux à auditer les biais décisionnels automatisés.",
+          indicateurs: "150 acteurs clés formés et certifiés en audit d'impact éthique des algorithmes.",
+          sourcesVerification: "Procès-verbaux de formation et fiches de présence signées.",
+          hypotheses: "Stabilité de la connectivité réseau dans les zones périurbaines."
+        },
+        {
+          id: "lf1-3",
+          niveau: "Extrant",
+          niveauLabel: "Extrant 1 (Output)",
+          logiqueIntervention: "Plateforme logicielle open-source de surveillance et signalement des biais algorithmiques déployée.",
+          indicateurs: "1 outil web/mobile opérationnel avec guide méthodologique en 3 langues.",
+          sourcesVerification: "Dépôt GitHub public et compte-rendu de recette technique.",
+          hypotheses: "Adhésion de la communauté de développeurs open-source."
+        },
+        {
+          id: "lf1-4",
+          niveau: "Activite",
+          niveauLabel: "Activité 1.1",
+          logiqueIntervention: "Organisation de 3 hackathons citoyens de co-conception à Dakar, Yaoundé et N'Djamena.",
+          indicateurs: "3 événements réalisés, au moins 90 participants (dont 40% de femmes).",
+          sourcesVerification: "Photos, listes de présence et couverture médiatique locale.",
+          hypotheses: "Disponibilité des salles et des formateurs experts."
+        }
+      ],
+      theoryOfChange: {
+        problemeDefi: "Absence de mécanismes de contrôle et d'audit citoyen sur les systèmes de décision automatisés au Sahel, entraînant un risque d'exclusion des populations marginalisées.",
+        hypothesesCles: "Si les citoyens disposent d'outils simples d'audit et de formation, ils pourront interpeller les décideurs et exiger une transparence algorithmique.",
+        intrants: ["Subvention 85 000 €", "3 experts en gouvernance IA", "Partenariats universitaires locaux"],
+        activitesCles: ["Cartographie des biais algorithmiques", "Hackathons citoyens", "Rédaction du guide d'audit"],
+        extrants: ["1 kit méthodologique d'audit", "150 militants formés", "3 plaidoyers nationaux publiés"],
+        effetsMoyenTerme: ["Adoption de chartes éthiques par 20 institutions locales", "Détection précoce des discriminations"],
+        impactLongTerme: "Une gouvernance numérique inclusive et protectrice des droits fondamentaux dans la sous-région."
+      }
     },
     {
       id: "opp-2",
